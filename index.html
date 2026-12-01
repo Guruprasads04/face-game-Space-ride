@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Space Rider</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <!-- in-game HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="score" id="score">0</div>
+        <div class="combo" id="combo"></div>
+        <div class="progress" id="progress-box"><div class="small" id="progress-label"></div><div class="meter"><div id="progress"></div></div></div>
+      </div>
+      <div class="hud-right">
+        <div class="lives" id="lives"></div>
+        <div class="meter" title="Boost energy"><div id="energy"></div></div>
+        <div class="small" id="speed"></div>
+      </div>
+    </div>
+    <div id="toast"></div>
+
+    <!-- in-game radio messages from Haven Control -->
+    <div id="radio"><div class="who" id="radio-who"></div><div id="radio-text"></div></div>
+
+    <!-- cutscenes: letterbox bars, subtitles, title cards, credits -->
+    <div id="cine" class="hidden">
+      <div class="bar-top"></div>
+      <div class="bar-bot"></div>
+      <div id="tint"></div>
+      <div id="card"><div id="card-kicker"></div><div id="card-title"></div><div id="card-sub"></div></div>
+      <div id="sub"><div class="who" id="sub-who"></div><div id="sub-text"></div></div>
+      <div id="credits" class="hidden"><div id="credits-roll"></div></div>
+      <button id="skip">Skip &#9656;&#9656; <span class="small">(Enter)</span></button>
+    </div>
+    <div id="fade"></div>
+
+    <!-- webcam corner: what the face tracker sees -->
+    <div id="cam" class="hidden">
+      <div class="cam-view">
+        <video id="video" playsinline muted></video>
+        <canvas id="cam-overlay"></canvas>
+      </div>
+      <div class="bar"><span>Boost (mouth)</span><div class="track"><div class="fill" id="bar-mouth"></div><div class="mark" id="mark-mouth"></div></div></div>
+      <div class="bar"><span>Pause (eyes)</span><div class="track"><div class="fill" id="bar-eyes"></div><div class="mark" id="mark-eyes"></div></div></div>
+      <div class="small" id="cam-status"></div>
+    </div>
+
+    <!-- menu -->
+    <div id="menu" class="overlay">
+      <div class="panel">
+        <h1>Space Rider</h1>
+        <p class="lead">2187. Haven, the last station in the Veil, is freezing in the dark. Fly the last glider through the Lumen Gates, relight them, and find the way home. Steer with your <b>head</b> - no hands needed.</p>
+        <table class="controls">
+          <tr><th></th><th>Face</th><th>Keyboard</th></tr>
+          <tr><td>Steer</td><td>Turn / tilt your head</td><td>Arrows or WASD</td></tr>
+          <tr><td>Boost (x2 points)</td><td>Open your mouth</td><td>Space</td></tr>
+          <tr><td>Pause / resume</td><td>Close both eyes 1 s</td><td>P or Esc</td></tr>
+          <tr><td>Recalibrate</td><td></td><td>C</td></tr>
+          <tr><td>Sound on/off</td><td></td><td>M</td></tr>
+        </table>
+        <div class="row">
+          <label>Mode</label>
+          <div class="seg" id="mode">
+            <button data-m="story">Story</button><button data-m="endless">Endless</button>
+          </div>
+          <button id="watch-intro" class="link">Watch intro</button>
+        </div>
+        <div class="row">
+          <label>Difficulty</label>
+          <div class="seg" id="difficulty">
+            <button data-d="relaxed">Relaxed</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button>
+          </div>
+        </div>
+        <div class="row">
+          <label for="sens">Head sensitivity</label>
+          <input type="range" id="sens" min="0.3" max="2" step="0.1" />
+          <span id="sens-val"></span>
+        </div>
+        <div class="buttons">
+          <button class="primary" id="play-face">Play with face</button>
+          <button id="play-keys">Play with keyboard</button>
+        </div>
+        <p class="msg" id="menu-msg"></p>
+        <p class="small" id="best"></p>
+      </div>
+    </div>
+
+    <!-- calibration -->
+    <div id="calib" class="overlay hidden">
+      <div class="panel center">
+        <h2 id="calib-title">Look at the centre of the screen</h2>
+        <p>Hold still, eyes normally open.</p>
+        <div class="target"></div>
+        <div class="meter wide"><div id="calib-bar"></div></div>
+        <p class="small" id="calib-msg"></p>
+      </div>
+    </div>
+
+    <div id="countdown" class="hidden"></div>
+
+    <!-- pause -->
+    <div id="pause" class="overlay hidden">
+      <div class="panel center">
+        <h2>Paused</h2>
+        <p id="pause-msg">Close both eyes for 1 s, or press P, to continue.</p>
+        <div class="buttons">
+          <button class="primary" id="resume">Resume</button>
+          <button id="recal">Recalibrate</button>
+          <button id="to-menu">Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- game over -->
+    <div id="over" class="overlay hidden">
+      <div class="panel center">
+        <h2 id="over-title">Game over</h2>
+        <div class="big" id="final-score">0</div>
+        <p id="final-stats"></p>
+        <p class="msg" id="new-best"></p>
+        <div class="buttons">
+          <button class="primary" id="again">Play again</button>
+          <button id="over-menu">Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
