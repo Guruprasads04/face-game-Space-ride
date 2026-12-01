@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Troubleshooting guide
+    url: https://github.com/Guruprasads04/face-game-Space-ride/blob/main/docs/TROUBLESHOOTING.md
+    about: Camera, face-tracking and setup problems - most have a fix here.

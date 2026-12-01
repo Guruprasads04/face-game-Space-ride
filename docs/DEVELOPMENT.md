@@ -83,6 +83,7 @@ These are available in the browser console with `npm run dev` only:
 spaceDebug.intro()   // play the intro film
 spaceDebug.win()     // play the victory film + credits
 spaceDebug.lose()    // play the signal-lost film
+spaceDebug.autopilot(true)   // fly the current run for you (used to record the trailer); false to stop
 ```
 
 To clear saved settings and best scores, run the following in the console, then reload:

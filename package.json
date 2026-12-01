@@ -1,7 +1,33 @@
 {
   "name": "space-rider",
+  "version": "1.0.0",
+  "description": "Hands-free 3D space game for the browser: steer by turning your head (MediaPipe face tracking + three.js), with a cinematic story mode.",
+  "license": "MIT",
+  "author": "Guruprasad S",
+  "homepage": "https://guruprasads04.github.io/face-game-Space-ride/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Guruprasads04/face-game-Space-ride.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Guruprasads04/face-game-Space-ride/issues"
+  },
+  "keywords": [
+    "game",
+    "threejs",
+    "mediapipe",
+    "face-tracking",
+    "head-tracking",
+    "accessibility",
+    "hands-free",
+    "webgl",
+    "typescript",
+    "vite"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
   "private": true,
-  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5175",

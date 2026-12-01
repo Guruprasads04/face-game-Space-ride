@@ -326,6 +326,8 @@ function autopilot(): Input {
   return { steerX: next ? next.x / reach : 0, steerY: next ? next.y / reach : 0, boost: false };
 }
 
+let demoPilot = false; // dev only: spaceDebug.autopilot() flies for you (for recording demos)
+
 // ---------------------------------------------------------------- main loop
 let last = performance.now();
 function frame(now: number): void {
@@ -400,11 +402,13 @@ function frame(now: number): void {
     if (game.state === "over") game = new Game(DIFFICULTIES.normal, Date.now());
   } else if (screen === "playing") {
     const useKeys = !useFace || keyboard.active || !controls.isReady;
-    const input: Input = {
-      steerX: useKeys ? keyboard.steerX : (face?.steerX ?? 0),
-      steerY: useKeys ? keyboard.steerY : (face?.steerY ?? 0),
-      boost: keyboard.boost || (useFace && !!face?.boost),
-    };
+    const input: Input = demoPilot
+      ? { ...autopilot(), boost: game.energy > 0.5 }
+      : {
+          steerX: useKeys ? keyboard.steerX : (face?.steerX ?? 0),
+          steerY: useKeys ? keyboard.steerY : (face?.steerY ?? 0),
+          boost: keyboard.boost || (useFace && !!face?.boost),
+        };
     handleEvents(game.step(dt, input));
     if (screen === "playing") storyRadio();
   }
@@ -456,7 +460,7 @@ $<HTMLInputElement>("sens").addEventListener("input", (e) => {
 });
 
 // Dev-only shortcuts for testing the films from the browser console:
-//   spaceDebug.win()  spaceDebug.lose()  spaceDebug.intro()
+//   spaceDebug.win()  spaceDebug.lose()  spaceDebug.intro()  spaceDebug.autopilot(true)
 if (import.meta.env.DEV) {
   const playFilm = async (film: typeof INTRO) => {
     unlock();
@@ -464,7 +468,7 @@ if (import.meta.env.DEV) {
     await cutscene.play(film, "1234 points · 42 gates lit · best combo x17 · +300 life bonus");
     toMenu();
   };
-  Object.assign(window, { spaceDebug: { win: () => playFilm(WIN), lose: () => playFilm(LOSE), intro: () => playFilm(INTRO) } });
+  Object.assign(window, { spaceDebug: { win: () => playFilm(WIN), lose: () => playFilm(LOSE), intro: () => playFilm(INTRO), autopilot: (on = true) => (demoPilot = on) } });
 }
 
 refreshMenu();

@@ -1,0 +1,16 @@
+name: Feature or idea
+description: Suggest a new feature, level, story chapter or accessibility improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would you like, and who would it help?
+    validations:
+      required: true
+  - type: textarea
+    id: accessibility
+    attributes:
+      label: Accessibility impact
+      description: Space Rider is built for hands-free play. How would this work for someone using only head movement?

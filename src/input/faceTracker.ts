@@ -3,6 +3,9 @@ import { FaceLandmarker, FilesetResolver, type NormalizedLandmark } from "@media
 import type { FaceReading } from "./controls.ts";
 import { eyeOpenness, headSignal } from "./faceSignals.ts";
 
+/** Absolute URL of a file in public/, so the game also works from a sub-folder (GitHub Pages). */
+const asset = (path: string): string => new URL(import.meta.env.BASE_URL + path, document.baseURI).href;
+
 export class FaceTracker {
   private lm: FaceLandmarker | null = null;
   private lastVideoTime = -1;
@@ -16,9 +19,9 @@ export class FaceTracker {
 
   async start(onStatus: (msg: string) => void): Promise<void> {
     onStatus("Loading face model...");
-    const files = await FilesetResolver.forVisionTasks("/wasm");
+    const files = await FilesetResolver.forVisionTasks(asset("wasm"));
     const opts = (delegate: "GPU" | "CPU") => ({
-      baseOptions: { modelAssetPath: "/models/face_landmarker.task", delegate },
+      baseOptions: { modelAssetPath: asset("models/face_landmarker.task"), delegate },
       runningMode: "VIDEO" as const,
       numFaces: 1,
       outputFaceBlendshapes: true,
